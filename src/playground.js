@@ -1,1 +1,2 @@
-console.log('Put your code here!');
+const Person = require(`./from-scratch`)
+
