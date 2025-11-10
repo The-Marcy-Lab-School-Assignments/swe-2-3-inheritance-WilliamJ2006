@@ -65,7 +65,7 @@ class Person {
       }
     }
   }
-  ChangeJob(jobName) {
+  changeJob(jobName) {
     if (!jobName) {
       this.isWorking = false;
     } else {
@@ -74,8 +74,11 @@ class Person {
     }
   }
   static find(...attributes) {
-    return Person.#people.filter(person => attributes.some(attribute => Object.values(person).includes(attribute)));
+    return Person.#people.filter(person => attributes.every(attribute => Object.values(person).includes(attribute)));
   }
+  // static find(property, value) {
+  //   return Person.#people.filter(person => person[property] === value);
+  // }
   static list() {
     return [...Person.#people];
   }
